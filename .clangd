@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=file:///Users/notnone/.config/schemas/clangd.json
+CompileFlags:
+  Add:
+    - -std=c++23
+    - -stdlib=libc++
