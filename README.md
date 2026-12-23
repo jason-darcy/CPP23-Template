@@ -11,7 +11,7 @@
 - **模块化目录结构** — 模块名与路径一一对应（`domain.user` → `src/domain/user/user.cppm`）
 - **Ninja + compile_commands.json** — 增量构建快，编辑器可直接消费编译数据库
 - **clangd 就绪** — 附带 `.clangd` 配置（`-std=c++23`、`-stdlib=libc++`），并启用模块支持
-- **mise 任务** — 一条命令完成配置、构建、运行
+- **mise bootstrap** — 声明式安装 cmake / ninja / llvm，一条命令完成配置、构建、运行
 - **MIT License**
 
 ## 环境要求
@@ -22,16 +22,26 @@
 | Ninja | 任意较新版本 | 默认生成器 |
 | Clang | 支持 C++23 与 modules | 模板默认使用 Homebrew LLVM |
 | libc++ | 随 LLVM | 模块 + `std::println` 需要 |
-| [mise](https://mise.jdx.dev/) | 可选 | 用于运行 `mise run play` |
+| [mise](https://mise.jdx.dev/) | 可选 | 一键 bootstrap 依赖并运行任务 |
 
-macOS 下安装依赖：
+### 一键 bootstrap（推荐）
+
+`mise.toml` 通过 `[bootstrap.packages]` 声明了系统依赖，执行：
+
+```bash
+mise bootstrap
+```
+
+会自动 `brew install cmake ninja llvm`（已安装则跳过），无需手动逐个安装。
+
+### 手动安装
 
 ```bash
 brew install cmake ninja llvm
 ```
 
-> 默认编译器路径为 `/opt/homebrew/opt/llvm/bin/clang++`（Apple Silicon）。
-> 其他平台 / 其他安装位置请修改 `mise.toml` 中的 `CMAKE_CXX_COMPILER`，或直接手动传参。
+> 编译器路径通过 `$(brew --prefix llvm)/bin/clang++` 解析，Intel / Apple Silicon 通用。
+> 使用其他工具链时，修改 `mise.toml` 中的 `CMAKE_CXX_COMPILER`，或直接手动传参。
 
 ## 快速开始
 
@@ -43,7 +53,7 @@ mise run play
 
 该任务会依次执行：
 
-1. `cmake -B build -S . -G Ninja -DCMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++ -DCMAKE_EXPORT_COMPILE_COMMANDS=ON`
+1. `cmake -B build -S . -G Ninja -DCMAKE_CXX_COMPILER="$(brew --prefix llvm)/bin/clang++" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON`
 2. `cmake --build build`
 3. `./build/cpp_playground`
 
@@ -51,7 +61,7 @@ mise run play
 
 ```bash
 cmake -B build -S . -G Ninja \
-  -DCMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++ \
+  -DCMAKE_CXX_COMPILER="$(brew --prefix llvm)/bin/clang++" \
   -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
 cmake --build build
@@ -71,7 +81,7 @@ User2 name is Lauren, and she is 20 years old.
 .
 ├── .clangd                       # clangd 配置（C++23 + libc++）
 ├── CMakeLists.txt                # 构建定义
-├── mise.toml                     # mise 任务：配置 + 构建 + 运行
+├── mise.toml                     # mise bootstrap 依赖 + 构建运行任务
 ├── src
 │   ├── main.cpp                  # 入口，import domain.user
 │   └── domain
