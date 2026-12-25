@@ -5,7 +5,10 @@
 
 [tasks.play]
 run = [
-  'cmake -B build -S . -G Ninja -DCMAKE_CXX_COMPILER="$(brew --prefix llvm)/bin/clang++" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
+  'cmake -B build -S . -G Ninja -DCMAKE_CXX_COMPILER="$(brew --prefix llvm)/bin/clang++"',
   'cmake --build build',
-  './build/cpp_playground',
+  './build/{{ crate_name }}',
 ]
+
+[tasks.clean]
+run = 'rm -rf build .cache'

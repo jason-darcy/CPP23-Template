@@ -1,0 +1,22 @@
+# cargo-generate template configuration
+# Field reference: https://cargo-generate.github.io/cargo-generate/
+# Usage: see TEMPLATE.md
+
+[template]
+cargo_generate_version = ">=0.10.0"
+
+# ignore = do NOT copy into the generated project
+# (TEMPLATE.md belongs to the template only; build/.cache keep
+#  `cargo generate --path .` working even with local build artifacts)
+ignore = ["TEMPLATE.md", "build", ".cache"]
+
+[placeholders.description]
+type = "string"
+prompt = "Project description (used in CMakeLists.txt and README)"
+default = "A modern C++23 project skeleton"
+
+[placeholders.year]
+type = "string"
+prompt = "Copyright year"
+default = "2026"
+regex = '^\d{4}$'

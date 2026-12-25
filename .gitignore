@@ -1,4 +1,4 @@
-# ---- 构建产物 ----
+# ---- Build artifacts ----
 build/
 out/
 cmake-build-*/
@@ -27,7 +27,7 @@ Testing/
 compile_commands.json
 *.cmake.stamp
 
-# ---- 本地工具缓存 ----
+# ---- Local tool caches ----
 .cache/
 .clangd/
 clangd/
@@ -37,7 +37,7 @@ clangd/
 *.swp
 *~
 
-# ---- mise / 环境 ----
+# ---- mise / environment ----
 .mise.local.toml
 .mise/
 .env
@@ -50,6 +50,6 @@ clangd/
 .LSOverride
 ._*
 
-# ---- 其他 ----
+# ---- Misc ----
 *.log
 *.tmp
