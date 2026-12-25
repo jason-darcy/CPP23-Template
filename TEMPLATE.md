@@ -10,7 +10,7 @@ coding right away.
 
 ```bash
 # Generate from git (recommended; tags/branches allowed)
-cargo generate --git https://github.com/<you>/cpp-playground --name my-project
+cargo generate --git https://github.com/jason-darcy/CPP23-Template --name my-project
 
 # Generate from a local directory
 cargo generate --path . --name my-project
@@ -59,6 +59,12 @@ mise run play    # configure + build + run
 ├── mise.toml                     # dependency bootstrap + play/clean tasks
 └── src
     └── main.cpp                  # entry point: std::println("Hello, {{ project-name }}!")
+```
+
+## Generate this project
+
+```bash
+cargo generate --git https://github.com/jason-darcy/CPP23-Template --name my-project
 ```
 
 ## Maintenance notes

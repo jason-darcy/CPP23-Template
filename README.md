@@ -4,6 +4,13 @@
 
 A modern **C++23** project scaffold: CMake 4.4+ + Ninja + Clang, ready to build.
 
+> Generated from the [CPP23-Template](https://github.com/jason-darcy/CPP23-Template)
+> cargo-generate template:
+>
+> ```bash
+> cargo generate --git https://github.com/jason-darcy/CPP23-Template --name my-project
+> ```
+
 ## Features
 
 - **C++23** — `CMAKE_CXX_STANDARD 23`, strict mode (`CXX_EXTENSIONS OFF`)
